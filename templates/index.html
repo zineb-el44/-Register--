@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <title>University Hall Booking</title>
+    <style>
+        body {
+           
+            background-image: url('/static/bg.jpg'); 
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-color: #333;
+            color: #FFFFFF;
+            font-family: 'Segoe UI', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        .content-box {
+            background-color: rgba(30, 20, 10, 0.85); 
+            padding: 40px;
+            border-radius: 15px;
+            width: 100%;
+            max-width: 450px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        h1 { text-align: center; font-size: 26px; color: #fff; }
+        .input-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; }
+        input, select {
+            width: 100%; padding: 12px; border-radius: 8px;
+            background-color: rgba(0, 0, 0, 0.5); color: white;
+            border: 1px solid rgba(255, 255, 255, 0.3); box-sizing: border-box;
+        }
+        input[type="submit"] {
+            background-color: #4A5D23; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 10px;
+        }
+        .error-box {
+            display: none;
+            background-color: rgba(255, 45, 149, 0.3);
+            color: #ef1106;
+            border: 1px solid #f51505;
+            padding: 10px; border-radius: 8px;
+            margin-bottom: 15px; text-align: center; font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="content-box">
+        <h1>University Hall Booking</h1>
+        
+       
+{% if success %}
+    <div style="background-color: rgba(0, 255, 0, 0.2); color: #4DFF4D; border: 1px solid #4DFF4D; padding: 12px; border-radius: 8px; margin-bottom: 20px; text-align: center; font-weight: bold;">
+        {{ success }}
+    </div>
+{% endif %}
+
+
+{% if error %}
+    <div style="background-color: rgba(255, 0, 0, 0.2); color: #FF4D4D; border: 1px solid #FF4D4D; padding: 12px; border-radius: 8px; margin-bottom: 20px; text-align: center; font-weight: bold;">
+        {{ error }}
+    </div>
+{% endif %}
+
+        <form id="myForm" action="/reserve" method="POST" onsubmit="return validateForm()">
+            <div class="input-group">
+                <label>Full Name:</label>
+                <input type="text" id="fullName" name="full_name" required>
+            </div>
+            <div class="input-group">
+                <label>Date:</label>
+                <input type="date" name="res_date" required>
+            </div>
+            <div class="input-group">
+                <label>Start Time:</label>
+                <input type="time" id="startTime" name="start_time" required>
+            </div>
+            <div class="input-group">
+                <label>End Time:</label>
+                <input type="time" id="endTime" name="end_time" required>
+            </div>
+            <div class="input-group">
+                <label>Select the hall:</label>
+                <select name="room_id">
+                    <!-- احتفظنا بالقاعات التي أضفتها أنتِ -->
+                    <option value="1">Class A1</option>
+                    <option value="2">Class B1</option>
+                    <option value="3">Lab A1</option>
+                    <option value="4">Lab B1</option>
+                </select>
+            </div>
+            <input type="submit" value="Confirm reservation">
+        </form>
+    </div>
+
+    <script>
+        function validateForm() {
+            var name = document.getElementById('fullName').value;
+            var start = document.getElementById('startTime').value;
+            var end = document.getElementById('endTime').value;
+            var msgBox = document.getElementById('error-msg');
+           
+            if (end <= start) {
+               
+                msgBox.style.display = 'block';
+                msgBox.style.backgroundColor = 'rgba(255, 0, 0, 0.2)'; 
+                msgBox.style.color = '#ef1106'; 
+                msgBox.style.border = '1px solid #f51505'; 
+                msgBox.textContent = "❌ Error: End time must be after start time!";
+                return false; 
+            }
+            
+
+            msgBox.style.display = 'none';
+            return true;
+        }
+    </script>
+</body>
+</html>
